@@ -10,6 +10,8 @@ FixLog stops developers debugging the same error twice. Paste an error: if it ha
 - Mask common secrets before storing
 - Search saved errors
 - Light and dark themes, show or hide password
+- Count how often a solved error comes back
+- Limit repeated failed logins
 
 ## Technologies
 React, Vite, Node.js, Express, MongoDB Atlas, Mongoose, JSON Web Tokens, bcryptjs, Node test runner.
@@ -81,3 +83,4 @@ I also used Claude for planning, code and guidance.
 - The login token is kept in localStorage.
 - There is no rate limiting.
 - There are no automated API or UI tests.
+- The login rate limit resets when the server restarts.
