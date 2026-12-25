@@ -57,10 +57,12 @@ Open the address Vite prints, usually http://localhost:5173.
 `cd server` then `npm test`. Tests cover fingerprinting and secret masking.
 
 ## Screenshots
-![Login](screenshots/login.png)
-![New error](screenshots/new-error.png)
-![Solved before](screenshots/solved.png)
-![Search](screenshots/search.png)
+
+![Login page](screenshots/login.jpeg)
+
+![Paste an error](screenshots/home.jpeg)
+
+![Solved before and search](screenshots/search.jpeg)
 
 ## AI development experience
 I used Code0 to understand and review my code. Details are in [CODE0_LOG.md](CODE0_LOG.md).
