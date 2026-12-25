@@ -24,8 +24,8 @@ router.post('/', async (req, res) => {
   const entry = await ErrorEntry.create({
     fingerprint: fingerprint(errorText),
     errorText: maskSecrets(errorText),
-    cause,
-    fix,
+    cause: maskSecrets(cause),
+    fix: maskSecrets(fix),
   });
   res.status(201).json(entry);
 });

@@ -15,3 +15,8 @@ test('keeps status codes different', () => {
 test('hides passwords', () => {
   assert.ok(!maskSecrets('password=abc123').includes('abc123'));
 });
+test('hides secrets in env and JSON formats', () => {
+  for (const text of ['JWT_SECRET=abc123', 'DB_PASSWORD=abc123', '{"password":"abc123"}']) {
+    assert.ok(!maskSecrets(text).includes('abc123'));
+  }
+});

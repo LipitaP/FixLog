@@ -4,7 +4,7 @@ export function maskSecrets(text) {
   return text
     .replace(/(mongodb(?:\+srv)?:\/\/)[^\s'"]+@/gi, '$1<credentials>@')
     .replace(/\bBearer\s+[\w.~+/=-]+/gi, 'Bearer <token>')
-    .replace(/\b(password|token|secret|api_?key)(\s*[:=]\s*)[^\s,}]+/gi, '$1$2<hidden>')
+        .replace(/((?:password|passwd|token|secret|api_?key)["']?\s*[:=]\s*)(["']?)[^\s,"'}]+/gi, '$1$2<hidden>')
     .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '<email>');
 }
 
