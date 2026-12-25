@@ -10,7 +10,12 @@ router.post('/match', async (req, res) => {
   const { errorText } = req.body ?? {};
   if (!isText(errorText)) return res.status(400).json({ message: 'errorText is required' });
 
-  const entry = await ErrorEntry.findOne({ fingerprint: fingerprint(errorText) });
+  // $inc is atomic, so two checks at the same moment are both counted
+  const entry = await ErrorEntry.findOneAndUpdate(
+    { fingerprint: fingerprint(errorText) },
+    { $inc: { seenCount: 1 } },
+    { returnDocument: 'after', timestamps: false }
+  );
   res.json({ found: Boolean(entry), entry });
 });
 

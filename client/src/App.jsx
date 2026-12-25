@@ -42,6 +42,9 @@ export default function App() {
           <h2>Solved before</h2>
           <p><b>Cause:</b> {result.entry.cause}</p>
           <p><b>Fix:</b> {result.entry.fix}</p>
+          {result.entry.seenCount > 0 && (
+            <p><b>Seen again:</b> {result.entry.seenCount} time(s)</p>
+          )}
         </section>
       )}
 

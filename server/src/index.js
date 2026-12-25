@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import errorRoutes from './routes/errors.js';
 import authRoutes from './routes/auth.js';
 import requireAuth from './middleware/requireAuth.js';
+import { rateLimit } from 'express-rate-limit';
 
 await mongoose.connect(process.env.MONGODB_URI);
 console.log('MongoDB connected');
@@ -11,7 +12,13 @@ console.log('MongoDB connected');
 const app = express();
 app.use(express.json({ limit: '50kb' }));
 app.get('/api/health', (req, res) => res.json({ ok: true }));
-app.use('/api/auth', authRoutes);
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  skipSuccessfulRequests: true,
+  message: { message: 'Too many attempts. Try again in 15 minutes' },
+});
+app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/errors', requireAuth, errorRoutes);
 
 // Central error handler: keep this after the routes
