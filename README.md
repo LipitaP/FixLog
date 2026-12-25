@@ -81,6 +81,5 @@ I also used Claude for planning, code and guidance.
 - Secret masking is best effort. Cloud keys and raw tokens are not detected.
 - All users share one knowledge base, and entries cannot be edited or deleted.
 - The login token is kept in localStorage.
-- There is no rate limiting.
 - There are no automated API or UI tests.
 - The login rate limit resets when the server restarts.
